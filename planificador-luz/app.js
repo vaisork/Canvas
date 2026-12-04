@@ -5,8 +5,8 @@ const state = {
   view: { x: 0, y: 0, w: 720, h: 1440 }, selected: null, backdrop: 'Blanco', iso: 100, shutter: '1/200', fps: 24,
   items: [
     {id:'talent-1',type:'talent',x:3,y:6.4,rotation:0,label:'Talento'},
-    {id:'light-1',type:'light',x:1.45,y:5.1,rotation:45,label:'Luz principal',gear:'sk400',modifier:'Octabox 65 cm',power:'1/2',color:'#f1ca68'},
-    {id:'light-2',type:'light',x:4.6,y:3.7,rotation:225,label:'Contraluz',gear:'ms300',modifier:'Softbox 120 cm',power:'1/4',color:'#88cbd2'},
+    {id:'light-1',type:'light',x:1.45,y:5.1,rotation:130,label:'Luz principal',gear:'sk400',modifier:'Octabox 65 cm',power:'1/2',color:'#f1ca68'},
+    {id:'light-2',type:'light',x:4.6,y:3.7,rotation:210,label:'Contraluz',gear:'ms300',modifier:'Softbox 120 cm',power:'1/4',color:'#88cbd2'},
     {id:'camera-1',type:'camera',x:3,y:10.3,rotation:0,label:'Cámara A',body:'5d3',lens:'ef50',focal:50,sensor:'full-frame',color:'#167e8c'},
     {id:'trigger-1',type:'trigger',x:5.5,y:11.3,rotation:0,label:'Godox X3C'}
   ]
