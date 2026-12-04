@@ -1,0 +1,12 @@
+{
+  "name": "Planificador de luz · Canvas 90",
+  "short_name": "Luz Canvas",
+  "description": "Planea sesiones de foto y video en el estudio Canvas 90.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffefb",
+  "theme_color": "#fffefb",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,0 +1,22 @@
+{
+  "gear": [
+    {"id":"sk400","name":"Godox SK400","kind":"flash","watts":400,"qty":1},
+    {"id":"ms300","name":"Godox MS300","kind":"flash","watts":300,"qty":2},
+    {"id":"cb200c","name":"NEEWER CB200C RGB","kind":"continuous","watts":null,"qty":1,"note":"Consumo por confirmar"},
+    {"id":"x3c","name":"Disparador Godox X3C","kind":"accessory","watts":0,"qty":1}
+  ],
+  "modifiers": ["Octabox 65 cm","Softbox 120 cm","Snoot óptico"],
+  "cameras": [
+    {"id":"5d3","name":"Canon EOS 5D Mark III","sensor":"full-frame","owner":"Canvas 90"},
+    {"id":"500d","name":"Canon EOS 500D / T1i","sensor":"canon-aps-c","owner":"Canvas 90"},
+    {"id":"a7r2","name":"Sony A7R II","sensor":"full-frame","owner":"Equipo de la fotógrafa"}
+  ],
+  "lenses": [
+    {"id":"ef50","name":"Canon EF 50 mm f/1.8 II","min":50,"max":50,"apsOnly":false},
+    {"id":"yn35","name":"Yongnuo 35 mm f/2","min":35,"max":35,"apsOnly":false},
+    {"id":"ef75300","name":"Canon EF 75-300 mm","min":75,"max":300,"apsOnly":false},
+    {"id":"efs1855","name":"Canon EF-S 18-55 mm","min":18,"max":55,"apsOnly":true},
+    {"id":"efs1018","name":"Canon EF-S 10-18 mm","min":10,"max":18,"apsOnly":true}
+  ],
+  "backgrounds": ["Blanco","Negro","Beige","Gris"]
+}
