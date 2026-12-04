@@ -40,6 +40,13 @@ export function continuousLuxAtDistance(luxAtOneMetre, distance, modifierLossSto
   return luxAtOneMetre / distance ** 2 / 2 ** modifierLossStops;
 }
 
+export function lightIlluminance({ kind = 'flash', guideNumber = 0, luxAtOneMetre = 0, power = 1, distance, lossStops = 0, level = 100, iso = 100, shutterSeconds = 1 / 200 }) {
+  if (!(distance > 0)) return 0;
+  return kind === 'continuous'
+    ? continuousLuxAtDistance(luxAtOneMetre, distance, lossStops) * level / 100
+    : iso > 0 && shutterSeconds > 0 ? guideNumber ** 2 * power / distance ** 2 / 2 ** lossStops * 250 / (iso * shutterSeconds) : 0;
+}
+
 export function fNumberFromLux(lux, iso = 100, shutterSeconds = 1 / 125) {
   if (!(lux > 0) || !(iso > 0) || !(shutterSeconds > 0)) return 0;
   return roundThirdStop(Math.sqrt(lux * iso * shutterSeconds / 250));

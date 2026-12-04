@@ -19,6 +19,7 @@
       <div class="projectbar"><label>Escena <select id="sceneSelect" aria-label="Escena"></select></label><label>Setup <select id="setupSelect" aria-label="Setup"></select></label></div>
       <div class="tools" role="toolbar" aria-label="Herramientas del plano">
         <button id="catalogToggle" class="mobile-only">Catálogo</button>
+        <button id="cameraToggle" class="mobile-only camera-toggle" aria-pressed="false">Cámara</button>
         <button data-tool="select" class="active" title="Mover (V)"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1v14M1 8h14M8 1 5 4M8 1l3 3M15 8l-3-3M15 8l-3 3M8 15l-3-3M8 15l3-3M1 8l3-3M1 8l3 3"/></svg><span>Mover</span><kbd>V</kbd></button><button data-tool="wall" title="Muro (W)"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12v10H2zM6 3v10M10 3v10"/></svg><span>Muro</span><kbd>W</kbd></button><button data-tool="measure" title="Medir (M)"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 5h12v6H2zM5 5v3M8 5v2M11 5v3"/></svg><span>Medir</span><kbd>M</kbd></button><button id="undo" aria-label="Deshacer" title="Deshacer"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 4 2 7l3 3M2 7h7a4 4 0 1 1 0 8"/></svg></button><button id="redo" aria-label="Rehacer" title="Rehacer"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m11 4 3 3-3 3m3-3H7a4 4 0 1 0 0 8"/></svg></button>
         <details class="more-menu"><summary>Más</summary><div class="more-items"><button id="fit">Ajustar vista</button><button id="fullscreen">Pantalla completa</button><button id="addScene">＋ Escena</button><button id="duplicateSetup">Duplicar setup</button><label>Nombre<input id="setupName" aria-label="Nombre del setup" value="Setup A"></label></div></details>
       </div>
@@ -27,11 +28,20 @@
           <defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#34434a" stroke-width="1"/></pattern><radialGradient id="beam"><stop stop-color="#f0c566" stop-opacity=".5"/><stop offset="1" stop-color="#f0c566" stop-opacity="0"/></radialGradient><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e0a51e"/></marker></defs>
           <rect width="720" height="1440" class="room"/><rect width="720" height="1440" fill="url(#grid)" pointer-events="none"/><g id="backdrop"></g><g id="beams"></g><g id="objects"></g><g id="measurements" pointer-events="none"></g>
         </svg>
+        <button class="camera-mini" id="cameraMini" type="button" aria-label="Ampliar vista de cámara">
+          <canvas id="cameraMiniCanvas"></canvas><span>Ampliar cámara</span>
+        </button>
         <div class="canvas-badge">6 × 12 m <i>·</i> Día/Noche: <select id="ambience"><option>Día</option><option>Noche</option></select></div>
         <div class="zoom"><button id="zoomOut" aria-label="Alejar">−</button><span id="zoomLabel">100%</span><button id="zoomIn" aria-label="Acercar">＋</button><button id="zoomReset" aria-label="Ajustar a vista">⌂</button></div>
       </div>
       <div class="statusbar"><span id="cursorCoords">X 0.0 · Y 0.0 m</span><span id="objectCount">0 objetos</span><span class="scale-mark" id="scaleMark"><i></i> 1 m</span><span id="toolStatus">Mover · arrastra para colocar</span></div>
       <div class="actionbar"><button id="rotate" class="quiet">↻ Girar</button><button id="duplicate" class="quiet">Duplicar</button><button id="mirror" class="quiet">Espejo</button><button id="delete" class="quiet danger">Eliminar</button><button id="equipment" class="quiet">Lista de equipo</button><button id="power" class="quiet">Corriente</button><button id="export" class="primary">Exportar</button><button id="projectExport" class="quiet">Proyecto JSON</button><label class="quiet file-button">Importar JSON<input id="projectImport" type="file" accept="application/json,.json"></label></div>
+    </section>
+    <section class="camera-panel" id="cameraPanel" aria-label="Vista de cámara">
+      <div class="panel-title"><h2>Vista de cámara</h2><span id="exposureReadout">f/— / f/—</span><button id="cameraClose" class="quiet mobile-only">Plano</button></div>
+      <div class="camera-frame"><canvas id="cameraCanvas" aria-label="Vista simulada desde la cámara"></canvas><div id="cameraMessage" class="camera-message">Vista de cámara</div></div>
+      <small class="camera-credit">Modelo: generado con Meshy</small>
+      <div id="cameraControls" class="camera-controls"></div>
     </section>
     <aside class="details is-closed" aria-label="Propiedades y lecturas">
       <section class="properties"><div class="panel-title"><h2>Propiedades</h2><button id="closeProperties" class="quiet mobile-only">Cerrar</button></div><div id="props" class="empty">Selecciona un objeto en el plano.</div></section>
