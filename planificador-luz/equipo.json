@@ -1,11 +1,16 @@
 {
   "gear": [
-    {"id":"sk400","name":"Godox SK400","kind":"flash","watts":400,"qty":1},
-    {"id":"ms300","name":"Godox MS300","kind":"flash","watts":300,"qty":2},
-    {"id":"cb200c","name":"NEEWER CB200C RGB","kind":"continuous","watts":null,"qty":1,"note":"Consumo por confirmar"},
+    {"id":"sk400","name":"Godox SK400","kind":"flash","watts":400,"guideNumber":65,"guideNote":"Aprox.; verificar con fotómetro","qty":1},
+    {"id":"ms300","name":"Godox MS300","kind":"flash","watts":300,"guideNumber":58,"guideNote":"Aprox.; verificar con fotómetro","qty":2},
+    {"id":"cb200c","name":"NEEWER CB200C RGB","kind":"continuous","watts":null,"luxAtOneMetre":12000,"luxNote":"Valor de partida por confirmar","qty":1,"note":"Consumo por confirmar"},
     {"id":"x3c","name":"Disparador Godox X3C","kind":"accessory","watts":0,"qty":1}
   ],
-  "modifiers": ["Octabox 65 cm","Softbox 120 cm","Snoot óptico"],
+  "modifiers": [
+    {"name":"Sin modificador","lossStops":0,"beam":1.4},
+    {"name":"Octabox 65 cm","lossStops":1.3,"beam":0.52},
+    {"name":"Softbox 120 cm","lossStops":1.7,"beam":0.72},
+    {"name":"Snoot óptico","lossStops":0.7,"beam":0.22}
+  ],
   "cameras": [
     {"id":"5d3","name":"Canon EOS 5D Mark III","sensor":"full-frame","owner":"Canvas 90"},
     {"id":"500d","name":"Canon EOS 500D / T1i","sensor":"canon-aps-c","owner":"Canvas 90"},

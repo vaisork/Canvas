@@ -6,36 +6,40 @@
   <title>Planificador de luz · Canvas 90</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="#">Canvas <b>90</b></a><div class="title"><span>ESTUDIO · METEPEC</span><strong>Planificador de luz</strong></div><button id="install" class="install hidden">Instalar</button></header>
+  <header class="topbar"><a class="brand" href="#">Canvas <b>90</b></a><div class="title"><span>ESTUDIO · METEPEC</span><strong>Planificador de luz</strong></div><span class="local-tag">Se guarda en este dispositivo</span></header>
   <main>
+    <aside class="catalog" aria-label="Catálogo de objetos">
+      <div class="panel-title"><h2>Catálogo</h2></div>
+      <h3>Sujetos y cámara</h3><button data-add="talent">＋ Talento</button><button data-add="camera">＋ Cámara</button>
+      <h3>Luces</h3><button data-add="light">＋ Luz disponible</button><button data-add="meter">＋ Medidor de luz</button>
+      <h3>Grip y corriente</h3><button data-add="flag">＋ Bandera negra (neg)</button><button data-add="diffuser">＋ Difusor</button><button data-add="reflector">＋ Rebote blanco/plata</button><button data-add="gel">＋ Gel</button><button data-add="outlet">＋ Contacto</button><button data-add="extension">＋ Extensión</button>
+      <h3>Espacio y notas</h3><button data-add="background">＋ Fondo de papel</button><button data-add="door">＋ Puerta</button><button data-add="window">＋ Ventana</button><button data-add="wall">＋ Muro</button><button data-add="furniture">＋ Mueble</button><button data-add="note">＋ Nota</button>
+    </aside>
     <section class="editor" aria-label="Editor del plano">
-      <div class="scene-line"><label>Escena <input id="sceneName" value="Retrato con octabox"></label><button id="saveScene" class="quiet">Guardar</button><select id="sceneList" aria-label="Escenas guardadas"><option value="">Abrir escena…</option></select></div>
-      <div class="toolbar" aria-label="Agregar objeto">
-        <button data-add="talent">＋ Talento</button><button data-add="wall">＋ Muro</button><button data-add="window">＋ Ventana</button><button data-add="camera">＋ Cámara</button><button data-add="light">＋ Luz</button><button data-add="reflector">＋ Rebote / bandera</button>
+      <div class="projectbar"><label>Escena <select id="sceneSelect" aria-label="Escena"></select></label><label>Setup <select id="setupSelect" aria-label="Setup"></select></label></div>
+      <div class="tools" role="toolbar" aria-label="Herramientas del plano">
+        <button id="catalogToggle" class="mobile-only">Catálogo</button>
+        <button data-tool="select" class="active" title="Mover (V)"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1v14M1 8h14M8 1 5 4M8 1l3 3M15 8l-3-3M15 8l-3 3M8 15l-3-3M8 15l3-3M1 8l3-3M1 8l3 3"/></svg><span>Mover</span><kbd>V</kbd></button><button data-tool="wall" title="Muro (W)"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12v10H2zM6 3v10M10 3v10"/></svg><span>Muro</span><kbd>W</kbd></button><button data-tool="measure" title="Medir (M)"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 5h12v6H2zM5 5v3M8 5v2M11 5v3"/></svg><span>Medir</span><kbd>M</kbd></button><button id="undo" aria-label="Deshacer" title="Deshacer"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 4 2 7l3 3M2 7h7a4 4 0 1 1 0 8"/></svg></button><button id="redo" aria-label="Rehacer" title="Rehacer"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m11 4 3 3-3 3m3-3H7a4 4 0 1 0 0 8"/></svg></button>
+        <details class="more-menu"><summary>Más</summary><div class="more-items"><button id="fit">Ajustar vista</button><button id="fullscreen">Pantalla completa</button><button id="addScene">＋ Escena</button><button id="duplicateSetup">Duplicar setup</button><label>Nombre<input id="setupName" aria-label="Nombre del setup" value="Setup A"></label></div></details>
       </div>
       <div class="canvas-wrap" id="canvasWrap">
-        <svg id="plan" viewBox="0 0 720 1440" role="application" aria-label="Plano del estudio, arrastra para mover; desliza el fondo para desplazar">
-          <defs>
-            <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="#34434a" stroke-width="1"/></pattern>
-          <radialGradient id="beam"><stop offset="0" stop-color="#f7d77e" stop-opacity=".50"/><stop offset="1" stop-color="#f7d77e" stop-opacity=".02"/></radialGradient>
-            <radialGradient id="beamBlue"><stop offset="0" stop-color="#8ed8e2" stop-opacity=".42"/><stop offset="1" stop-color="#8ed8e2" stop-opacity=".02"/></radialGradient>
-          </defs>
-          <rect x="0" y="0" width="720" height="1440" class="room"/><rect x="0" y="0" width="720" height="1440" fill="url(#grid)" pointer-events="none"/>
-          <g id="backdrop"></g><g id="beams"></g><g id="objects"></g><g id="dimensions" pointer-events="none"></g>
+        <svg id="plan" viewBox="0 0 720 1440" role="application" aria-label="Plano del estudio, mueve objetos o usa los controles">
+          <defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#34434a" stroke-width="1"/></pattern><radialGradient id="beam"><stop stop-color="#f0c566" stop-opacity=".5"/><stop offset="1" stop-color="#f0c566" stop-opacity="0"/></radialGradient><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e0a51e"/></marker></defs>
+          <rect width="720" height="1440" class="room"/><rect width="720" height="1440" fill="url(#grid)" pointer-events="none"/><g id="backdrop"></g><g id="beams"></g><g id="objects"></g><g id="measurements" pointer-events="none"></g>
         </svg>
-        <div class="canvas-badge">6 × 12 m <i>·</i> cuadrícula 0.5 m</div><div class="zoom"><button id="zoomOut" aria-label="Alejar">−</button><span id="zoomLabel">100%</span><button id="zoomIn" aria-label="Acercar">＋</button><button id="zoomReset" aria-label="Centrar plano">⌂</button></div>
+        <div class="canvas-badge">6 × 12 m <i>·</i> Día/Noche: <select id="ambience"><option>Día</option><option>Noche</option></select></div>
+        <div class="zoom"><button id="zoomOut" aria-label="Alejar">−</button><span id="zoomLabel">100%</span><button id="zoomIn" aria-label="Acercar">＋</button><button id="zoomReset" aria-label="Ajustar a vista">⌂</button></div>
       </div>
-      <div class="canvas-actions"><button id="rotate" class="quiet">↻ Girar objeto 15°</button><button id="delete" class="danger quiet">Eliminar objeto</button><button id="export" class="primary">Exportar plano PNG</button></div>
+      <div class="statusbar"><span id="cursorCoords">X 0.0 · Y 0.0 m</span><span id="objectCount">0 objetos</span><span class="scale-mark" id="scaleMark"><i></i> 1 m</span><span id="toolStatus">Mover · arrastra para colocar</span></div>
+      <div class="actionbar"><button id="rotate" class="quiet">↻ Girar</button><button id="duplicate" class="quiet">Duplicar</button><button id="mirror" class="quiet">Espejo</button><button id="delete" class="quiet danger">Eliminar</button><button id="equipment" class="quiet">Lista de equipo</button><button id="power" class="quiet">Corriente</button><button id="export" class="primary">Exportar</button><button id="projectExport" class="quiet">Proyecto JSON</button><label class="quiet file-button">Importar JSON<input id="projectImport" type="file" accept="application/json,.json"></label></div>
     </section>
-    <aside class="sidepanel">
-      <section class="properties"><div class="section-heading"><span>01</span><h2>Propiedades</h2></div><div id="props" class="props-empty">Selecciona un objeto en el plano.</div></section>
-      <section><div class="section-heading"><span>02</span><h2>Fondo</h2></div><div class="backdrop-row"><label for="backdropColor">Papel continuo</label><select id="backdropColor"><option>Blanco</option><option>Negro</option><option>Beige</option><option>Gris</option></select></div></section>
-      <section><div class="section-heading"><span>03</span><h2>Equipo de escena</h2></div><ul id="gearList" class="gear-list"></ul><div class="power"><span>Carga eléctrica</span><strong id="powerTotal">0 W</strong></div><p id="powerNote" class="note hidden"></p></section>
-      <section><div class="section-heading"><span>04</span><h2>Ajustes de cámara</h2></div><div class="camera-settings"><label>ISO <input type="number" data-setting="iso" value="100" min="50" step="1"></label><label>Obturador <input data-setting="shutter" value="1/200"></label><label>FPS <input type="number" data-setting="fps" value="24" min="1" max="240"></label></div></section>
-      <p class="offline"><span></span> Disponible sin conexión · se guarda en este dispositivo</p>
+    <aside class="details is-closed" aria-label="Propiedades y lecturas">
+      <section class="properties"><div class="panel-title"><h2>Propiedades</h2><button id="closeProperties" class="quiet mobile-only">Cerrar</button></div><div id="props" class="empty">Selecciona un objeto en el plano.</div></section>
+      <section class="meter-panel"><div class="panel-title"><h2>Medidor</h2></div><div id="meterReading" class="empty">Agrega un medidor al plano.</div></section>
+      <section class="inventory-panel"><div class="panel-title"><h2>Equipo</h2></div><ul id="gearList"></ul><div class="power-total">Carga <strong id="powerTotal">0 W</strong></div><p id="powerNote"></p></section>
     </aside>
   </main>
-  <dialog id="nameDialog"><form method="dialog"><h2>Guardar escena</h2><p>El nombre se conserva en este dispositivo.</p><button value="cancel" class="quiet">Cancelar</button><button id="confirmSave" value="save" class="primary">Guardar</button></form></dialog>
+  <dialog id="infoDialog"><div class="dialog-head"><h2 id="dialogTitle">Detalles</h2><button id="closeDialog" class="quiet">Cerrar</button></div><div id="dialogBody"></div></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="app.js"></script>
 </body></html>

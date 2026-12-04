@@ -1,4 +1,4 @@
-const CACHE='canvas90-luz-v2';
+const CACHE='canvas90-luz-v3';
 const FILES=['./','./index.html','./styles.css','./app.js','./core.js','./equipo.json','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))))));
