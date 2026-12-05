@@ -1,0 +1,2 @@
+export { AmbientLight, Box3, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, Group, LatheGeometry, Mesh, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Scene, SphereGeometry, SpotLight, TextureLoader, Vector2, Vector3, VSMShadowMap, WebGLRenderer } from '/home/jdiaz/.claude/skills/teardown/node_modules/three/build/three.module.js';
+export { GLTFLoader } from '/home/jdiaz/.claude/skills/teardown/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
