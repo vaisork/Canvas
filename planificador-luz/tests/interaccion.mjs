@@ -19,9 +19,9 @@ try{
   assert.equal(await page.locator('#cameraMini').evaluate(el=>getComputedStyle(el).display),'block','miniatura visible al mover');
   await page.waitForFunction(()=>{const c=document.querySelector('#cameraMiniCanvas'),ctx=c.getContext('2d');if(!c.width)return false;const d=ctx.getImageData(0,0,c.width,c.height).data,s=new Set();for(let i=0;i<d.length;i+=32)s.add(`${d[i]},${d[i+1]},${d[i+2]}`);return s.size>20});
   await page.locator('#cameraMini').click();await page.locator('#cameraControls [data-c="framing"]').waitFor();
-  await page.waitForFunction(()=>document.querySelector('#exposureReadout').textContent.includes('recorte ×'));
+  await page.waitForFunction(()=>document.querySelector('#exposureReadout').textContent.includes('medido f/'));
   assert.equal(await page.locator('#cameraControls [data-c="framing"]').inputValue(),'rostro','encuadre inicial de rostro');
-  assert.match(await page.locator('#exposureReadout').innerText(),/medido f\/6\.3 · cámara f\/5\.6 · \+1\/3 · recorte ×/,'lectura real de exposición y recorte digital');
+  assert.match(await page.locator('#exposureReadout').innerText(),/^medido f\/6\.3 · cámara f\/5\.6 · \+1\/3$/,'lectura real de exposición, sin recorte digital');
   await page.waitForFunction(()=>document.querySelector('#cameraCanvas').dataset.mannequinLoaded==='true',null,{timeout:10000});
   await page.waitForTimeout(800);await page.screenshot({path:'planificador-luz/capturas/luz-camara-rostro-celular-412x915.png'});
   const framing=page.locator('#cameraControls [data-c="framing"]');
