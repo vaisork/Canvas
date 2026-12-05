@@ -1,4 +1,4 @@
-const CACHE='canvas90-luz-v9';
+const CACHE='canvas90-luz-v10';
 const FILES=['./','./index.html','./styles.css','./app.js','./camera-view.js','./core.js','./vendor/three.min.js','./equipo.json','./manifest.webmanifest','./icon.svg','./modelos/maniqui.glb'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))))));
