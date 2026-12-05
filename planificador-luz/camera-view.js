@@ -125,9 +125,7 @@ export function createCameraView(canvas) {
     camera.lookAt(new Vector3(camera.position.x + Math.sin(angle) * distance, targetHeight, camera.position.z - Math.cos(angle) * distance));
     const sensorHeight = c.sensorHeight || c.sensor * 2 / 3;
     camera.fov = 2 * Math.atan(sensorHeight / (2 * c.focal)) * 180 / Math.PI;
-    const coverage = 2 * Math.max(.1, distance) * Math.tan(camera.fov * Math.PI / 360);
-    const desiredHeight = framing === 'cuerpo' ? 2.02 : framing === 'medio' ? 1.15 : .5;
-    const crop = Math.max(1, coverage / desiredHeight);
+    const crop = 1; // sin recorte digital: la toma sale del campo real de la lente desde donde está la cámara
     camera.zoom = crop;
     camera.updateProjectionMatrix();
 
