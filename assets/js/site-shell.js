@@ -53,6 +53,7 @@
     <a href="https://wa.me/527821402617?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Canvas%20y%20quiero%20conocer%20los%20espacios%20para%20mi%20proyecto." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.4 11.8a8.4 8.4 0 0 1-12.4 7.4L4 20.3l1.1-3.9A8.4 8.4 0 1 1 20.4 11.8Z"/><path d="M9 7.8c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.3.1.5-.1.7l-.6.8c-.2.2-.2.4-.1.7.5 1.1 1.4 2 2.5 2.6.3.2.5.1.7-.1l.8-1c.2-.3.5-.3.8-.2l1.8.9c.3.1.4.3.4.5 0 .7-.3 1.4-.8 1.8-.6.5-1.4.8-2.3.6-1.1-.2-2.7-.9-4.5-2.5-1.5-1.3-2.5-2.9-2.8-4-.3-1 .1-2 .6-2.6Z"/></svg></a>
   </div></div>`;
   document.body.appendChild(footer);
+  footer.insertAdjacentHTML('afterend',`<a class="canvasWaFloat" href="https://wa.me/527821402617?text=Hola%2C%20vi%20canvas90.mx%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escr&iacute;benos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.4 11.8a8.4 8.4 0 0 1-12.4 7.4L4 20.3l1.1-3.9A8.4 8.4 0 1 1 20.4 11.8Z"/><path d="M9 7.8c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.3.1.5-.1.7l-.6.8c-.2.2-.2.4-.1.7.5 1.1 1.4 2 2.5 2.6.3.2.5.1.7-.1l.8-1c.2-.3.5-.3.8-.2l1.8.9c.3.1.4.3.4.5 0 .7-.3 1.4-.8 1.8-.6.5-1.4.8-2.3.6-1.1-.2-2.7-.9-4.5-2.5-1.5-1.3-2.5-2.9-2.8-4-.3-1 .1-2 .6-2.6Z"/></svg></a>`);
 
   const button=$('.canvasMenuButton',header);
   const drawer=$('.canvasMobileDrawer',header);
