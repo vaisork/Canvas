@@ -55,5 +55,6 @@
       page_path:location.pathname+location.search,
       page_title:document.title
     });
+    if(classifyLink(anchor,url,raw)==='whatsapp')gtag('event','generate_lead',{method:'whatsapp',link_url:url?.href||raw,page_path:location.pathname+location.search});
   },true);
 })();

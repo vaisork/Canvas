@@ -47,3 +47,7 @@ footer.canvasSiteFooter{margin:0;padding:30px 0;background:#111;color:#d8d8d4;fo
   .canvasBrand img{width:23px;height:23px;flex-basis:23px}
   .canvasBrand span{font-size:1.4rem;letter-spacing:.1em}
 }
+.canvasWaFloat{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:900;width:56px;height:56px;border-radius:50%;background:#1f9d55;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.canvasWaFloat svg{width:30px;height:30px}
+.canvasWaFloat:hover,.canvasWaFloat:focus-visible{background:#187a43}
+@media(max-width:600px){.canvasWaFloat{width:48px;height:48px}.canvasWaFloat svg{width:26px;height:26px}}
