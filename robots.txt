@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /reservar/
+Sitemap: https://canvas90.mx/sitemap.xml
