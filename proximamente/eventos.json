@@ -3,8 +3,8 @@
     {
       "titulo": "Salsa On2 con Mark García",
       "organizador": "Mark García",
-      "enlace": "../novedades/salsa-on2-mark-garcia/",
-      "boton": "Ver la clase",
+      "enlace": "https://www.instagram.com/markgarciadancer",
+      "boton": "Instagram de Mark García",
       "categoria": "Clases",
       "dias_semana": [
         1,
@@ -50,7 +50,7 @@
       "organizador": "Mini Selvas · Rodrigo",
       "enlace": "https://maps.app.goo.gl/BrAutjuhTsuAEssT9",
       "boton": "Cómo llegar al Canvas Deck",
-      "categoria": "Comunidad",
+      "categoria": "Talleres",
       "nota": "Convivio navideño de Bonsái Máster Club en el Canvas Deck. Llega desde las 5 pm: convivio y actividades de 5 a 7 pm; a las 7 pm armamos el pino. Incluye pino premium, maceta rústica, sustrato, esferas e iluminación, café ilimitado y pan dulce. $499 por persona. Termina a las 10 pm.",
       "imagen": "img/mini-selvas-pinos-bonsai.jpg"
     },

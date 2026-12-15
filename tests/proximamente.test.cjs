@@ -48,3 +48,7 @@ test('Cenarma: jueves 7:00 a 8:00 pm desde el 17/12', () => {
   const c = j.items.find(x => x.organizador === 'Cenarma');
   assert.deepEqual([j.fecha, c.inicio, c.fin], ['2026-12-17', '19:00', '20:00']);
 });
+test('la lista no pasa de hoy+6 (igual que la tira)', () => {
+  const s = proximos(data, { fecha: '2026-12-16', min: 0 });
+  assert.ok(s.every(d => d.fecha <= '2026-12-22'));
+});

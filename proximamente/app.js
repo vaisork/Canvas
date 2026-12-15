@@ -22,7 +22,7 @@
   function proximos(data, ahora, dias) {
     dias = dias || 7;
     var out = [];
-    for (var i = 0; i <= dias; i++) {
+    for (var i = 0; i < dias; i++) {
       var f = sumaDias(ahora.fecha, i), items = [];
       (data.recurrentes || []).forEach(function (r) {
         if (r.dias_semana.indexOf(diaSemana(f)) < 0 || f < r.desde) return;
@@ -31,7 +31,7 @@
         items.push(r);
       });
       (data.eventos || []).forEach(function (e) { if (e.fecha === f) items.push(e); });
-      if (i === 0) items = items.filter(function (x) { return minutos(x.fin || x.inicio) > ahora.min; });
+      if (i === 0) items = items.filter(function (x) { return (x.fin ? minutos(x.fin) : minutos(x.inicio) + 120) > ahora.min; });
       if (!items.length) continue;
       items.sort(function (a, b) { return minutos(a.inicio) - minutos(b.inicio); });
       out.push({ fecha: f, items: items });
@@ -135,7 +135,7 @@
     li.appendChild(org);
     if (x.imagen) {
       var fig = el('div', 'flyer'), im = el('img');
-      im.src = x.imagen; im.alt = 'Cartel: ' + x.titulo; im.loading = 'lazy'; im.decoding = 'async';
+      im.src = x.imagen; im.alt = 'Cartel: ' + x.titulo; var primero = !tarjeta.hayImg; tarjeta.hayImg = true; im.loading = primero ? 'eager' : 'lazy'; if (primero) im.fetchPriority = 'high'; im.decoding = 'async';
       fig.appendChild(im); li.appendChild(fig);
     }
     var cuerpo = el('div', 'cuerpo');
