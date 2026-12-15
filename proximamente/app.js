@@ -161,6 +161,7 @@
       else prompt('Copia el enlace:', url);
     });
     mas.appendChild(bc); mas.appendChild(bs);
+    if (x.mapa) { var m = link(x.mapa, 'min'); m.appendChild(el('span', null, 'Cómo llegar')); mas.appendChild(m); }
     if (x.noticia && x.noticia !== x.enlace) { var n = link(x.noticia, 'min'); n.appendChild(icono(IC.nota)); n.appendChild(el('span', null, 'Leer la noticia')); mas.appendChild(n); }
     cuerpo.appendChild(mas);
     li.appendChild(cuerpo);
