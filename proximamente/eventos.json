@@ -30,8 +30,8 @@
       "dias_semana": [
         4
       ],
-      "inicio": "19:30",
-      "fin": null,
+      "inicio": "19:00",
+      "fin": "20:00",
       "desde": "2026-12-17",
       "hasta": null,
       "excepciones": [],

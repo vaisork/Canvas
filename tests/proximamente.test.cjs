@@ -4,7 +4,7 @@ const { proximos, ahoraMX, ics, waEnlace } = require('../proximamente/app.js');
 const data = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../proximamente/eventos.json'), 'utf8'));
 const f = (x) => proximos(data, x).map(d => d.fecha + ':' + d.items.length);
 
-test('martes 15 dic noche: sin hoy, mañana lun/mié expandidos, jueves cine + Cenarma, cata', () => {
+test('martes 15 dic noche: sin hoy, mañana lun/mié expandidos, jueves cine + Cenarma 7 a 8 pm, cata', () => {
   assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }), ['2026-12-16:1', '2026-12-17:2', '2026-12-19:1', '2026-12-21:1']);
 });
 test('hoy solo si queda algo y nunca días pasados', () => {
@@ -42,4 +42,9 @@ test('WhatsApp del responsable: solo con número 52+10 dígitos', () => {
   assert.equal(waEnlace(data.recurrentes.find(r => r.organizador === 'Mark García'), '2026-12-16'), null);
   assert.equal(waEnlace({ whatsapp: '7221234567', titulo: 'x', inicio: '10:00' }, '2026-12-16'), null);
   assert.match(waEnlace({ whatsapp: '527221234567', whatsapp_texto: 'Hola Mike', titulo: 'x', inicio: '10:00' }, '2026-12-16'), /text=Hola%20Mike$/);
+});
+test('Cenarma: jueves 7:00 a 8:00 pm desde el 17/12', () => {
+  const j = proximos(data, { fecha: '2026-12-17', min: 0 })[0];
+  const c = j.items.find(x => x.organizador === 'Cenarma');
+  assert.deepEqual([j.fecha, c.inicio, c.fin], ['2026-12-17', '19:00', '20:00']);
 });

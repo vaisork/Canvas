@@ -12,5 +12,5 @@ Prueba: `node --test tests/proximamente.test.cjs` (fechas, .ics y WhatsApp).
 
 Pendientes:
 - Mark García: falta su WhatsApp (sin botón hasta tenerlo).
-- Cenarma (jueves 7:30 pm): sin cartel vigente; el de la noticia trae fechas y horario viejos (19/11–10/12, 7:00 a 8:00 pm) y personas hechas con IA, así que la tarjeta va sin imagen. Su logo `img/logo-cenarma.jpg` sale recortado de ese cartel. Falta hora de fin.
+- Cenarma (jueves 7:00 a 8:00 pm): sin cartel vigente; el de la noticia trae fechas viejas (19/11–10/12) y personas hechas con IA, así que la tarjeta va sin imagen. Su logo `img/logo-cenarma.jpg` sale recortado de ese cartel.
 - Rodrigo (Microselvas): agregar cuando llegue la fecha.
