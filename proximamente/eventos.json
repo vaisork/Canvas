@@ -1,0 +1,85 @@
+{
+  "recurrentes": [
+    {
+      "titulo": "Salsa On2 con Mark García",
+      "organizador": "Mark García",
+      "enlace": "https://www.instagram.com/markgarciadancer",
+      "boton": "Instagram de Mark García",
+      "categoria": "Clases",
+      "dias_semana": [
+        1,
+        3
+      ],
+      "inicio": "19:30",
+      "fin": "20:30",
+      "desde": "2026-12-14",
+      "hasta": "2027-01-31",
+      "excepciones": [],
+      "imagen": "../novedades/img/salsa-mark-og.jpg",
+      "noticia": "../novedades/salsa-on2-mark-garcia/",
+      "nota": "Primera clase gratis. Sin experiencia y sin pareja.",
+      "whatsapp": "15596208838"
+    }
+  ],
+  "eventos": [
+    {
+      "fecha": "2026-12-16",
+      "inicio": "17:00",
+      "fin": "22:00",
+      "titulo": "Pino navideño con técnicas de bonsái",
+      "organizador": "Mini Selvas · Rodrigo",
+      "enlace": "https://www.instagram.com/miniselvasmx",
+      "boton": "Instagram de Mini Selvas",
+      "categoria": "Talleres",
+      "nota": "Convivio navideño de Bonsái Máster Club en el Canvas Deck. Llega desde las 5 pm: convivio y actividades de 5 a 7 pm; a las 7 pm armamos el pino. Incluye pino premium, maceta rústica, sustrato, esferas e iluminación, café ilimitado y pan dulce. $499 por persona. Termina a las 10 pm.",
+      "imagen": "img/mini-selvas-pinos-bonsai.jpg",
+      "mapa": "https://maps.app.goo.gl/BrAutjuhTsuAEssT9",
+      "whatsapp": "527221228165",
+      "whatsapp_nombre": "Mini Selvas"
+    },
+    {
+      "fecha": "2026-12-17",
+      "inicio": "19:00",
+      "fin": "21:00",
+      "titulo": "Cine en el rooftop: Duro de matar",
+      "organizador": "Canvas 90",
+      "enlace": "../novedades/cine-en-canvas/apartar/",
+      "boton": "Apartar mi lugar",
+      "categoria": "Cine",
+      "imagen": "../novedades/img/cine-duro-de-matar-cartel.jpg",
+      "noticia": "../novedades/cine-en-canvas/",
+      "nota": "Trae tu cobija, a tus amigos y hasta a tu perrito.",
+      "whatsapp": "525669593861",
+      "logo": "../assets/img/canvas-icon-mark.png",
+      "whatsapp_nombre": "Lule"
+    },
+    {
+      "titulo": "Artes marciales japonesas: Togakure Ryu · Budo Taijutsu",
+      "organizador": "Cenarma",
+      "logo": "img/logo-cenarma.jpg",
+      "enlace": "https://www.facebook.com/cenarma.mx",
+      "boton": "Facebook de Cenarma",
+      "categoria": "Artes Marciales",
+      "inicio": "19:00",
+      "fin": "20:00",
+      "imagen": null,
+      "noticia": "../novedades/cenarma-jueves/",
+      "nota": "Clase en el jardín de Canvas 90.",
+      "whatsapp": "527227840490",
+      "fecha": "2026-12-17"
+    },
+    {
+      "fecha": "2026-12-19",
+      "inicio": "17:30",
+      "fin": null,
+      "titulo": "Cata creativa: Diciembre con Lule",
+      "organizador": "Lule Detalles",
+      "enlace": "https://www.instagram.com/lule.detalles",
+      "categoria": "Arte",
+      "imagen": "../novedades/img/lule-cata-creativa.jpg",
+      "noticia": "../novedades/lule-diciembre/",
+      "nota": "Pintas tu copa, pruebas dos vinos y menú de tres tiempos. Hay opción sin alcohol y kids.",
+      "whatsapp": "525669593861"
+    }
+  ]
+}

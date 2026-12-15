@@ -1,0 +1,63 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { proximos, ahoraMX, ics, waEnlace } = require('../proximamente/app.js');
+const data = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../proximamente/eventos.json'), 'utf8'));
+const f = (x) => proximos(data, x).map(d => d.fecha + ':' + d.items.length);
+
+test('martes 15 dic noche: sin hoy, mañana lun/mié expandidos, jueves cine + Cenarma 7 a 8 pm, cata', () => {
+  assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }), ['2026-12-16:2', '2026-12-17:2', '2026-12-19:1', '2026-12-21:1']);
+});
+test('hoy solo si queda algo y nunca días pasados', () => {
+  assert.deepEqual(f({ fecha: '2026-12-16', min: 18 * 60 })[0], '2026-12-16:2');
+  assert.notEqual(f({ fecha: '2026-12-16', min: 22 * 60 + 1 })[0].slice(0, 10), '2026-12-16');
+  assert.ok(f({ fecha: '2026-12-16', min: 0 }).every(s => s.slice(0, 10) >= '2026-12-16'));
+});
+test('desde, hasta y excepciones', () => {
+  const d = { recurrentes: [{ dias_semana: [1], inicio: '10:00', desde: '2026-12-14', hasta: '2026-12-21', excepciones: ['2026-12-21'] }] };
+  assert.deepEqual(proximos(d, { fecha: '2026-12-08', min: 0 }, 14).map(x => x.fecha), ['2026-12-14']);
+});
+test('fuera de 7 días no sale; sin nada, lista vacía', () => {
+  assert.deepEqual(proximos({ eventos: data.eventos }, { fecha: '2027-03-01', min: 0 }), []);
+  assert.deepEqual(proximos({ eventos: [{ fecha: '2026-12-30', inicio: '10:00' }] }, { fecha: '2026-12-15', min: 0 }), []);
+});
+test('ahoraMX da fecha y minutos', () => {
+  assert.deepEqual(ahoraMX(new Date('2026-12-16T03:30:00Z')), { fecha: '2026-12-15', min: 21 * 60 + 30 });
+});
+test('ics: hora local CDMX, fin opcional, escapes y líneas de 75 octetos', () => {
+  const x = { titulo: 'Cata creativa: vino, arte; y más', organizador: 'Lule Detalles', inicio: '17:30', nota: 'Opción sin alcohol y kids. '.repeat(5) };
+  const t = ics(x, '2026-12-19', 'https://canvas90.mx/novedades/lule-diciembre/', new Date('2026-12-15T12:00:00Z'));
+  assert.match(t, /\r\nDTSTART;TZID=America\/Mexico_City:20261219T173000\r\n/);
+  assert.match(t, /TZOFFSETTO:-0600/);
+  assert.doesNotMatch(t, /DTEND/);
+  assert.match(t, /SUMMARY:Cata creativa: vino\\, arte\\; y más/);
+  assert.match(t, /DTSTAMP:20261215T120000Z/);
+  assert.ok(t.split('\r\n').every(l => Buffer.byteLength(l) <= 75));
+  assert.match(ics({ ...x, fin: '20:30' }, '2026-12-19'), /DTEND;TZID=America\/Mexico_City:20261219T203000/);
+});
+test('WhatsApp del responsable: México 52+10 o EE. UU. 1+10', () => {
+  const ev = data.eventos.find(e => e.organizador === 'Lule Detalles');
+  const u = waEnlace(ev, '2026-12-19');
+  assert.ok(u.startsWith('https://wa.me/525669593861?text='));
+  assert.match(decodeURIComponent(u), /Próximamente en Canvas: Cata creativa.*sábado 19 de diciembre a las 5:30 pm/);
+  assert.ok(waEnlace(data.recurrentes.find(r => r.organizador === 'Mark García'), '2026-12-16').startsWith('https://wa.me/15596208838?'));
+  assert.equal(waEnlace({ whatsapp: '7221234567', titulo: 'x', inicio: '10:00' }, '2026-12-16'), null);
+  assert.match(waEnlace({ whatsapp: '527221234567', whatsapp_texto: 'Hola Mike', titulo: 'x', inicio: '10:00' }, '2026-12-16'), /text=Hola%20Mike$/);
+});
+test('Cenarma: jueves 17/12 de 7:00 a 8:00 pm (por evento)', () => {
+  const j = proximos(data, { fecha: '2026-12-17', min: 0 })[0];
+  const c = j.items.find(x => x.organizador === 'Cenarma');
+  assert.deepEqual([j.fecha, c.inicio, c.fin], ['2026-12-17', '19:00', '20:00']);
+});
+test('la lista no pasa de hoy+6 (igual que la tira)', () => {
+  const s = proximos(data, { fecha: '2026-12-16', min: 0 });
+  assert.ok(s.every(d => d.fecha <= '2026-12-22'));
+});
+test('WhatsApp acepta México 52+10 y EE. UU. 1+10', () => {
+  const ok = n => waEnlace({ whatsapp: n, titulo: 't', inicio: '19:00' }, '2026-12-16');
+  assert.ok(ok('15596208838')); assert.ok(ok('527221228165')); assert.equal(ok('5217221228165'), null);
+});
+test('Mark lun y mié hasta el 31/01/2027; Cenarma solo por evento', () => {
+  assert.ok(proximos(data, { fecha: '2027-01-26', min: 0 }).some(d => d.items.some(x => x.organizador === 'Mark García')));
+  assert.ok(!proximos(data, { fecha: '2027-02-01', min: 0 }).some(d => d.items.some(x => x.organizador === 'Mark García')));
+  assert.ok(!proximos(data, { fecha: '2026-12-23', min: 0 }).some(d => d.items.some(x => x.organizador === 'Cenarma')));
+});
