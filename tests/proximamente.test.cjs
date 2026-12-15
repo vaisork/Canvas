@@ -43,7 +43,7 @@ test('WhatsApp del responsable: México 52+10 o EE. UU. 1+10', () => {
   assert.equal(waEnlace({ whatsapp: '7221234567', titulo: 'x', inicio: '10:00' }, '2026-12-16'), null);
   assert.match(waEnlace({ whatsapp: '527221234567', whatsapp_texto: 'Hola Mike', titulo: 'x', inicio: '10:00' }, '2026-12-16'), /text=Hola%20Mike$/);
 });
-test('Cenarma: jueves 7:00 a 8:00 pm desde el 17/12', () => {
+test('Cenarma: jueves 17/12 de 7:00 a 8:00 pm (por evento)', () => {
   const j = proximos(data, { fecha: '2026-12-17', min: 0 })[0];
   const c = j.items.find(x => x.organizador === 'Cenarma');
   assert.deepEqual([j.fecha, c.inicio, c.fin], ['2026-12-17', '19:00', '20:00']);
@@ -55,4 +55,9 @@ test('la lista no pasa de hoy+6 (igual que la tira)', () => {
 test('WhatsApp acepta México 52+10 y EE. UU. 1+10', () => {
   const ok = n => waEnlace({ whatsapp: n, titulo: 't', inicio: '19:00' }, '2026-12-16');
   assert.ok(ok('15596208838')); assert.ok(ok('527221228165')); assert.equal(ok('5217221228165'), null);
+});
+test('Mark lun y mié hasta el 31/01/2027; Cenarma solo por evento', () => {
+  assert.ok(proximos(data, { fecha: '2027-01-26', min: 0 }).some(d => d.items.some(x => x.organizador === 'Mark García')));
+  assert.ok(!proximos(data, { fecha: '2027-02-01', min: 0 }).some(d => d.items.some(x => x.organizador === 'Mark García')));
+  assert.ok(!proximos(data, { fecha: '2026-12-23', min: 0 }).some(d => d.items.some(x => x.organizador === 'Cenarma')));
 });

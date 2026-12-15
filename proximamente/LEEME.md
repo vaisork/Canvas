@@ -15,3 +15,5 @@ Pendientes:
 - Cenarma (jueves 7:00 a 8:00 pm): sin cartel vigente; el de la noticia trae fechas viejas (19/11–10/12) y personas hechas con IA, así que la tarjeta va sin imagen. Su logo `img/logo-cenarma.jpg` sale recortado de ese cartel.
 - Rodrigo (Microselvas): agregar cuando llegue la fecha.
 - `mapa` (opcional): link de Google Maps si la actividad es en otro lugar (p. ej. Canvas Deck); sale como «Cómo llegar».
+
+Regla (Javier, 15/12/2026): Mark García va como recurrente (lun y mié) hasta fin de enero 2027; Lule, Cenarma (Mike) y Mini Selvas (Rodrigo) van solo por evento, conforme confirmen fechas.
