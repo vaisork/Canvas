@@ -15,6 +15,7 @@
 
 - [Disponibilidad](https://canvas90.mx/disponibilidad/): calendario de Canvas 90, Canvas Origen y Canvas Pulso.
 - [Contacto](https://canvas90.mx/contacto/): cuéntanos tu idea y te ayudamos a elegir el espacio.
+- [Próximamente en Canvas](https://canvas90.mx/proximamente/): actividades de los próximos 7 días.
 - [Qué pasa en Canvas](https://canvas90.mx/novedades/): exposiciones, clases, talleres y eventos.
 - [Ubicación en Google Maps](https://maps.app.goo.gl/8iztCUD8DyXN1Yzk9)
 - Ubicación: justo donde Toluca y Metepec se dan la mano (ver el enlace de Google Maps).

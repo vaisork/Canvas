@@ -38,6 +38,7 @@
         <a href="${root}estudio-fotografico/">Estudio fotográfico</a>
         <a href="${root}index.html#ubicacion-landing">Ubicación</a>
         <a href="${root}disponibilidad/">Disponibilidad</a>
+        <a href="${root}proximamente/">Próximamente</a>
         <a href="${root}novedades/">Qué pasa en Canvas</a>
         <a class="canvasDrawerCta" href="${root}contacto/">Conoce Canvas</a>
       </div>
