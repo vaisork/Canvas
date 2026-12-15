@@ -6,7 +6,10 @@
       "enlace": "../novedades/salsa-on2-mark-garcia/",
       "boton": "Ver la clase",
       "categoria": "Clases",
-      "dias_semana": [1, 3],
+      "dias_semana": [
+        1,
+        3
+      ],
       "inicio": "19:30",
       "fin": "20:30",
       "desde": "2026-12-14",
@@ -14,7 +17,28 @@
       "excepciones": [],
       "imagen": "../novedades/img/salsa-mark-og.jpg",
       "noticia": "../novedades/salsa-on2-mark-garcia/",
-      "nota": "Primera clase gratis. Sin experiencia y sin pareja."
+      "nota": "Primera clase gratis. Sin experiencia y sin pareja.",
+      "whatsapp": ""
+    },
+    {
+      "titulo": "Artes marciales japonesas: Togakure Ryu · Budo Taijutsu",
+      "organizador": "Cenarma",
+      "logo": "img/logo-cenarma.jpg",
+      "enlace": "../novedades/cenarma-jueves/",
+      "boton": "Ver la clase",
+      "categoria": "Artes Marciales",
+      "dias_semana": [
+        4
+      ],
+      "inicio": "19:30",
+      "fin": null,
+      "desde": "2026-12-17",
+      "hasta": null,
+      "excepciones": [],
+      "imagen": null,
+      "noticia": "../novedades/cenarma-jueves/",
+      "nota": "Clase en el jardín de Canvas 90.",
+      "whatsapp": "527227840490"
     }
   ],
   "eventos": [
@@ -29,7 +53,10 @@
       "categoria": "Cine",
       "imagen": "../novedades/img/cine-duro-de-matar-cartel.jpg",
       "noticia": "../novedades/cine-en-canvas/",
-      "nota": "Trae tu cobija, a tus amigos y hasta a tu perrito."
+      "nota": "Trae tu cobija, a tus amigos y hasta a tu perrito.",
+      "whatsapp": "525669593861",
+      "logo": "../assets/img/canvas-icon-mark.png",
+      "whatsapp_nombre": "Lule"
     },
     {
       "fecha": "2026-12-19",
@@ -41,7 +68,8 @@
       "categoria": "Arte",
       "imagen": "../novedades/img/lule-cata-creativa.jpg",
       "noticia": "../novedades/lule-diciembre/",
-      "nota": "Pintas tu copa, pruebas dos vinos y menú de tres tiempos. Hay opción sin alcohol y kids."
+      "nota": "Pintas tu copa, pruebas dos vinos y menú de tres tiempos. Hay opción sin alcohol y kids.",
+      "whatsapp": "525669593861"
     }
   ]
 }

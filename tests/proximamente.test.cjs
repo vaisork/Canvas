@@ -1,11 +1,11 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { proximos, ahoraMX } = require('../proximamente/app.js');
+const { proximos, ahoraMX, ics, waEnlace } = require('../proximamente/app.js');
 const data = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../proximamente/eventos.json'), 'utf8'));
 const f = (x) => proximos(data, x).map(d => d.fecha + ':' + d.items.length);
 
-test('martes 15 dic noche: sin hoy, mañana lun/mié expandidos, cine y cata', () => {
-  assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }), ['2026-12-16:1', '2026-12-17:1', '2026-12-19:1', '2026-12-21:1']);
+test('martes 15 dic noche: sin hoy, mañana lun/mié expandidos, jueves cine + Cenarma, cata', () => {
+  assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }), ['2026-12-16:1', '2026-12-17:2', '2026-12-19:1', '2026-12-21:1']);
 });
 test('hoy solo si queda algo y nunca días pasados', () => {
   assert.deepEqual(f({ fecha: '2026-12-16', min: 18 * 60 })[0], '2026-12-16:1');
@@ -22,4 +22,24 @@ test('fuera de 7 días no sale; sin nada, lista vacía', () => {
 });
 test('ahoraMX da fecha y minutos', () => {
   assert.deepEqual(ahoraMX(new Date('2026-12-16T03:30:00Z')), { fecha: '2026-12-15', min: 21 * 60 + 30 });
+});
+test('ics: hora local CDMX, fin opcional, escapes y líneas de 75 octetos', () => {
+  const x = { titulo: 'Cata creativa: vino, arte; y más', organizador: 'Lule Detalles', inicio: '17:30', nota: 'Opción sin alcohol y kids. '.repeat(5) };
+  const t = ics(x, '2026-12-19', 'https://canvas90.mx/novedades/lule-diciembre/', new Date('2026-12-15T12:00:00Z'));
+  assert.match(t, /\r\nDTSTART;TZID=America\/Mexico_City:20261219T173000\r\n/);
+  assert.match(t, /TZOFFSETTO:-0600/);
+  assert.doesNotMatch(t, /DTEND/);
+  assert.match(t, /SUMMARY:Cata creativa: vino\\, arte\\; y más/);
+  assert.match(t, /DTSTAMP:20261215T120000Z/);
+  assert.ok(t.split('\r\n').every(l => Buffer.byteLength(l) <= 75));
+  assert.match(ics({ ...x, fin: '20:30' }, '2026-12-19'), /DTEND;TZID=America\/Mexico_City:20261219T203000/);
+});
+test('WhatsApp del responsable: solo con número 52+10 dígitos', () => {
+  const ev = data.eventos.find(e => e.organizador === 'Lule Detalles');
+  const u = waEnlace(ev, '2026-12-19');
+  assert.ok(u.startsWith('https://wa.me/525669593861?text='));
+  assert.match(decodeURIComponent(u), /Próximamente en Canvas: Cata creativa.*sábado 19 de diciembre a las 5:30 pm/);
+  assert.equal(waEnlace(data.recurrentes.find(r => r.organizador === 'Mark García'), '2026-12-16'), null);
+  assert.equal(waEnlace({ whatsapp: '7221234567', titulo: 'x', inicio: '10:00' }, '2026-12-16'), null);
+  assert.match(waEnlace({ whatsapp: '527221234567', whatsapp_texto: 'Hola Mike', titulo: 'x', inicio: '10:00' }, '2026-12-16'), /text=Hola%20Mike$/);
 });
