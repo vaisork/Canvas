@@ -86,7 +86,7 @@
         if (x.nota) b.appendChild(el('p', 'nota', x.nota));
         var acc = el('div', 'acc');
         acc.appendChild(link(x.enlace, 'btn', x.boton || 'Ver a ' + x.organizador));
-        if (x.noticia) acc.appendChild(link(x.noticia, 'sec', 'Leer la noticia'));
+        if (x.noticia && x.noticia !== x.enlace) acc.appendChild(link(x.noticia, 'sec', 'Leer la noticia'));
         b.appendChild(acc); li.appendChild(b); ul.appendChild(li);
       });
       sec.appendChild(ul); lista.appendChild(sec);
