@@ -43,6 +43,18 @@
   ],
   "eventos": [
     {
+      "fecha": "2026-12-16",
+      "inicio": "17:00",
+      "fin": "22:00",
+      "titulo": "Pino navideño con técnicas de bonsái",
+      "organizador": "Mini Selvas · Rodrigo",
+      "enlace": "https://maps.app.goo.gl/BrAutjuhTsuAEssT9",
+      "boton": "Cómo llegar al Canvas Deck",
+      "categoria": "Comunidad",
+      "nota": "Convivio navideño de Bonsái Máster Club en el Canvas Deck. Llega desde las 5 pm: convivio y actividades de 5 a 7 pm; a las 7 pm armamos el pino. Incluye pino premium, maceta rústica, sustrato, esferas e iluminación, café ilimitado y pan dulce. $499 por persona. Termina a las 10 pm.",
+      "imagen": "img/mini-selvas-pinos-bonsai.jpg"
+    },
+    {
       "fecha": "2026-12-17",
       "inicio": "19:00",
       "fin": "21:00",

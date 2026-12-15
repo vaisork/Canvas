@@ -5,11 +5,11 @@ const data = JSON.parse(require('node:fs').readFileSync(require('node:path').joi
 const f = (x) => proximos(data, x).map(d => d.fecha + ':' + d.items.length);
 
 test('martes 15 dic noche: sin hoy, mañana lun/mié expandidos, jueves cine + Cenarma 7 a 8 pm, cata', () => {
-  assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }), ['2026-12-16:1', '2026-12-17:2', '2026-12-19:1', '2026-12-21:1']);
+  assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }), ['2026-12-16:2', '2026-12-17:2', '2026-12-19:1', '2026-12-21:1']);
 });
 test('hoy solo si queda algo y nunca días pasados', () => {
-  assert.deepEqual(f({ fecha: '2026-12-16', min: 18 * 60 })[0], '2026-12-16:1');
-  assert.notEqual(f({ fecha: '2026-12-16', min: 20 * 60 + 31 })[0], '2026-12-16:1');
+  assert.deepEqual(f({ fecha: '2026-12-16', min: 18 * 60 })[0], '2026-12-16:2');
+  assert.notEqual(f({ fecha: '2026-12-16', min: 22 * 60 + 1 })[0].slice(0, 10), '2026-12-16');
   assert.ok(f({ fecha: '2026-12-16', min: 0 }).every(s => s.slice(0, 10) >= '2026-12-16'));
 });
 test('desde, hasta y excepciones', () => {
