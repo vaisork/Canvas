@@ -34,12 +34,12 @@ test('ics: hora local CDMX, fin opcional, escapes y líneas de 75 octetos', () =
   assert.ok(t.split('\r\n').every(l => Buffer.byteLength(l) <= 75));
   assert.match(ics({ ...x, fin: '20:30' }, '2026-12-19'), /DTEND;TZID=America\/Mexico_City:20261219T203000/);
 });
-test('WhatsApp del responsable: solo con número 52+10 dígitos', () => {
+test('WhatsApp del responsable: México 52+10 o EE. UU. 1+10', () => {
   const ev = data.eventos.find(e => e.organizador === 'Lule Detalles');
   const u = waEnlace(ev, '2026-12-19');
   assert.ok(u.startsWith('https://wa.me/525669593861?text='));
   assert.match(decodeURIComponent(u), /Próximamente en Canvas: Cata creativa.*sábado 19 de diciembre a las 5:30 pm/);
-  assert.equal(waEnlace(data.recurrentes.find(r => r.organizador === 'Mark García'), '2026-12-16'), null);
+  assert.ok(waEnlace(data.recurrentes.find(r => r.organizador === 'Mark García'), '2026-12-16').startsWith('https://wa.me/15596208838?'));
   assert.equal(waEnlace({ whatsapp: '7221234567', titulo: 'x', inicio: '10:00' }, '2026-12-16'), null);
   assert.match(waEnlace({ whatsapp: '527221234567', whatsapp_texto: 'Hola Mike', titulo: 'x', inicio: '10:00' }, '2026-12-16'), /text=Hola%20Mike$/);
 });
@@ -51,4 +51,8 @@ test('Cenarma: jueves 7:00 a 8:00 pm desde el 17/12', () => {
 test('la lista no pasa de hoy+6 (igual que la tira)', () => {
   const s = proximos(data, { fecha: '2026-12-16', min: 0 });
   assert.ok(s.every(d => d.fecha <= '2026-12-22'));
+});
+test('WhatsApp acepta México 52+10 y EE. UU. 1+10', () => {
+  const ok = n => waEnlace({ whatsapp: n, titulo: 't', inicio: '19:00' }, '2026-12-16');
+  assert.ok(ok('15596208838')); assert.ok(ok('527221228165')); assert.equal(ok('5217221228165'), null);
 });

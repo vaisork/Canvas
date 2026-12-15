@@ -75,7 +75,7 @@
   }
 
   function waEnlace(x, fecha) {
-    if (!/^52\d{10}$/.test(x.whatsapp || '')) return null;
+    if (!/^(52\d{10}|1\d{10})$/.test(x.whatsapp || "")) return null;
     var l = etiquetaDia(fecha, fecha);
     var t = x.whatsapp_texto || 'Hola, vi en Próximamente en Canvas: ' + x.titulo + ', el ' + l.sem + ' ' + l.num + ' de ' + l.mes + ' a las ' + hora12(x.inicio) + '. Quiero más información.';
     return 'https://wa.me/' + x.whatsapp + '?text=' + encodeURIComponent(t);
