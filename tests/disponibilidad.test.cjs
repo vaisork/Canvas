@@ -116,3 +116,12 @@ test('fractional occupied minutes are rounded conservatively',async()=>{
   p.run("data.canvas90=[{desde:selected+'T10:00:30',hasta:selected+'T12:00:01'}]");
   assert.equal(JSON.stringify(p.run("free('canvas90',selected)")),'[[420,600],[721,1320]]');
 });
+test('deck sin calendario nunca se muestra libre y no consulta el Apps Script',()=>{
+  const calls=[];const p=page(u=>{calls.push(u);return Promise.resolve(success())});
+  p.run('load()');
+  assert.equal(p.state('deck'),'nocal');
+  assert.ok(calls.every(u=>!/espacio=deck/.test(u)));
+  const row=p.run(`rowForSpace('deck',selected)`);
+  assert.doesNotMatch(row,/class="track|class="free"/);
+  assert.match(row,/Consulta por WhatsApp/);
+});
