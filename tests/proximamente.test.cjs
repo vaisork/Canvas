@@ -71,3 +71,8 @@ test('Mark también domingos 11:00 am, sin hora de fin', () => {
   const m = d.items.find(x => x.organizador === 'Mark García');
   assert.deepEqual([m.inicio, m.fin], ['11:00', null]);
 });
+test('Mark: segundo WhatsApp de México en sus dos recurrentes', () => {
+  const m = data.recurrentes.filter(r => r.organizador === 'Mark García');
+  assert.equal(m.length, 2);
+  m.forEach(r => assert.ok(waEnlace({ ...r, whatsapp: r.whatsapp2 }, '2026-12-16').startsWith('https://wa.me/525662900122?')));
+});

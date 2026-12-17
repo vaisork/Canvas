@@ -144,8 +144,14 @@
     if (x.cancelado) { li.appendChild(cuerpo); return li; }  // sin apartar, WhatsApp ni calendario
     var acc = el('div', 'acc');
     acc.appendChild(link(x.enlace, 'btn', x.boton || 'Ver a ' + x.organizador));
-    var wa = waEnlace(x, fecha);
-    if (wa) { var w = link(wa, 'btn wa'); w.appendChild(icono(IC.wa)); w.appendChild(el('span', null, 'WhatsApp de ' + (x.whatsapp_nombre || x.organizador))); acc.appendChild(w); }
+    // whatsapp2: segundo número del responsable; con dos, el botón dice el país.
+    [x.whatsapp, x.whatsapp2].forEach(function (n, i) {
+      if (!n) return;
+      var wa = waEnlace(Object.assign({}, x, { whatsapp: n }), fecha);
+      if (!wa) return;
+      var txt = x.whatsapp2 ? 'WhatsApp ' + (n.charAt(0) === '1' ? 'EE. UU.' : 'México') : 'WhatsApp de ' + (x.whatsapp_nombre || x.organizador);
+      var w = link(wa, 'btn wa'); w.appendChild(icono(IC.wa)); w.appendChild(el('span', null, txt)); acc.appendChild(w);
+    });
     cuerpo.appendChild(acc);
     var mas = el('div', 'mas');
     var bc = boton('min', IC.cal, 'Agregar a mi calendario');
