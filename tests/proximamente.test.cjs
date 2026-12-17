@@ -61,3 +61,8 @@ test('Mark lun y mié hasta el 31/01/2027; Cenarma solo por evento', () => {
   assert.ok(!proximos(data, { fecha: '2027-02-01', min: 0 }).some(d => d.items.some(x => x.organizador === 'Mark García')));
   assert.ok(!proximos(data, { fecha: '2026-12-23', min: 0 }).some(d => d.items.some(x => x.organizador === 'Cenarma')));
 });
+test('cine 17/12 cancelado: sigue en la lista marcado, sin WhatsApp de apartar', () => {
+  const c = data.eventos.find(e => /Duro de matar/.test(e.titulo));
+  assert.equal(c.cancelado, true);
+  assert.ok(proximos(data, { fecha: '2026-12-16', min: 0 }).some(d => d.items.some(x => x.cancelado)));
+});

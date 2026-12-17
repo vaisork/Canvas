@@ -48,10 +48,11 @@
       "categoria": "Cine",
       "imagen": "../novedades/img/cine-duro-de-matar-cartel.jpg",
       "noticia": "../novedades/cine-en-canvas/",
-      "nota": "Trae tu cobija, a tus amigos y hasta a tu perrito.",
+      "nota": "Función del jueves 17 de diciembre cancelada.",
       "whatsapp": "525669593861",
       "logo": "../assets/img/canvas-icon-mark.png",
-      "whatsapp_nombre": "Lule"
+      "whatsapp_nombre": "Lule",
+      "cancelado": true
     },
     {
       "titulo": "Artes marciales japonesas: Togakure Ryu · Budo Taijutsu",

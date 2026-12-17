@@ -121,7 +121,8 @@
     if (c.toUpperCase() === '#167E8C') li.classList.add('oscuro');
     var cab = el('div', 'cab');
     cab.appendChild(el('span', 'hora', hora12(x.inicio) + (x.fin ? ' – ' + hora12(x.fin) : '')));
-    if (fecha === hoy) {
+    if (x.cancelado) { li.classList.add('cancelado'); cab.appendChild(el('span', 'ahora', 'Cancelado')); }
+    else if (fecha === hoy) {
       var vivo = minutos(x.inicio) <= ahoraMin;
       cab.appendChild(el('span', 'ahora', vivo ? 'Ya empezó' : minutos(x.inicio) >= 18 * 60 ? 'Esta noche' : 'Hoy'));
     }
@@ -140,6 +141,7 @@
     }
     var cuerpo = el('div', 'cuerpo');
     if (x.nota) cuerpo.appendChild(el('p', 'nota', x.nota));
+    if (x.cancelado) { li.appendChild(cuerpo); return li; }  // sin apartar, WhatsApp ni calendario
     var acc = el('div', 'acc');
     acc.appendChild(link(x.enlace, 'btn', x.boton || 'Ver a ' + x.organizador));
     var wa = waEnlace(x, fecha);
