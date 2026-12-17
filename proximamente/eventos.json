@@ -15,9 +15,28 @@
       "desde": "2026-12-14",
       "hasta": "2027-01-31",
       "excepciones": [],
-      "imagen": "../novedades/img/salsa-mark-og.jpg",
+      "imagen": "../novedades/img/salsa-mark-flyer-domingo.jpg",
       "noticia": "../novedades/salsa-on2-mark-garcia/",
       "nota": "Primera clase gratis. Sin experiencia y sin pareja.",
+      "whatsapp": "15596208838"
+    },
+    {
+      "titulo": "Salsa On2 con Mark García",
+      "organizador": "Mark García",
+      "enlace": "https://www.instagram.com/markgarciadancer",
+      "boton": "Instagram de Mark García",
+      "categoria": "Clases",
+      "dias_semana": [
+        0
+      ],
+      "inicio": "11:00",
+      "fin": null,
+      "desde": "2026-12-14",
+      "hasta": "2027-01-31",
+      "excepciones": [],
+      "imagen": "../novedades/img/salsa-mark-flyer-domingo.jpg",
+      "noticia": "../novedades/salsa-on2-mark-garcia/",
+      "nota": "Domingo a las 11 am, horario sujeto a disponibilidad. Primera clase gratis. Sin experiencia y sin pareja.",
       "whatsapp": "15596208838"
     }
   ],

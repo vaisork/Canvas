@@ -4,8 +4,8 @@ const { proximos, ahoraMX, ics, waEnlace } = require('../proximamente/app.js');
 const data = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../proximamente/eventos.json'), 'utf8'));
 const f = (x) => proximos(data, x).map(d => d.fecha + ':' + d.items.length);
 
-test('martes 15 dic noche: sin hoy, mañana lun/mié expandidos, jueves cine + Cenarma 7 a 8 pm, cata', () => {
-  assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }), ['2026-12-16:2', '2026-12-17:2', '2026-12-19:1', '2026-12-21:1']);
+test('martes 15 dic noche: sin hoy, mañana lun/mié expandidos, jueves cine + Cenarma 7 a 8 pm, cata, Mark domingo', () => {
+  assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }), ['2026-12-16:2', '2026-12-17:2', '2026-12-19:1', '2026-12-20:1', '2026-12-21:1']);
 });
 test('hoy solo si queda algo y nunca días pasados', () => {
   assert.deepEqual(f({ fecha: '2026-12-16', min: 18 * 60 })[0], '2026-12-16:2');
@@ -65,4 +65,9 @@ test('cine 17/12 cancelado: sigue en la lista marcado, sin WhatsApp de apartar',
   const c = data.eventos.find(e => /Duro de matar/.test(e.titulo));
   assert.equal(c.cancelado, true);
   assert.ok(proximos(data, { fecha: '2026-12-16', min: 0 }).some(d => d.items.some(x => x.cancelado)));
+});
+test('Mark también domingos 11:00 am, sin hora de fin', () => {
+  const d = proximos(data, { fecha: '2026-12-19', min: 0 }).find(x => x.fecha === '2026-12-20');
+  const m = d.items.find(x => x.organizador === 'Mark García');
+  assert.deepEqual([m.inicio, m.fin], ['11:00', null]);
 });
