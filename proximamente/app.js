@@ -1,4 +1,4 @@
-// Próximamente en Canvas: calcula los próximos 7 días desde eventos.json (zona America/Mexico_City).
+// Próximamente en Canvas: calcula las próximas 3 semanas (21 días) desde eventos.json (zona America/Mexico_City).
 (function (root) {
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   var DIAS_C = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -20,7 +20,7 @@
 
   // ahora = {fecha:'YYYY-MM-DD', min}. Devuelve [{fecha, items:[...]}], sin días vacíos ni pasados.
   function proximos(data, ahora, dias) {
-    dias = dias || 7;
+    dias = dias || 21;
     var out = [];
     for (var i = 0; i < dias; i++) {
       var f = sumaDias(ahora.fecha, i), items = [];
@@ -180,11 +180,11 @@
     var hoy = ahora.fecha, lista = $('lista'), chips = $('chips'), vacio = $('vacio'), tira = $('tira');
     lista.textContent = ''; chips.textContent = ''; tira.textContent = '';
     var porFecha = {}; dias.forEach(function (d) { porFecha[d.fecha] = d; });
-    // Tira de la semana: hoy + 6 días.
-    for (var i = 0; i < 7; i++) {
+    // Tira de días: hoy + 20 (3 semanas), con scroll horizontal.
+    for (var i = 0; i < 21; i++) {
       var f = sumaDias(hoy, i), l = etiquetaDia(f, hoy), d = porFecha[f];
       var b = el('button', 'dt'); b.type = 'button'; b.setAttribute('data-fecha', f);
-      b.appendChild(el('span', 'dc', i === 0 ? 'hoy' : l.corto));
+      b.appendChild(el('span', 'dc', i === 0 ? 'hoy' : l.num === 1 ? l.mes.slice(0, 3) : l.corto));
       b.appendChild(el('span', 'dn', String(l.num)));
       b.appendChild(el('span', 'pt'));
       b.setAttribute('aria-label', l.sem + ' ' + l.num + ' de ' + l.mes + (d ? ', ' + d.items.length + (d.items.length > 1 ? ' actividades' : ' actividad') : ', sin actividades'));
@@ -218,7 +218,11 @@
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           if (!e.isIntersecting) return;
-          Array.prototype.forEach.call(tira.children, function (b) { b.setAttribute('aria-current', String(b.getAttribute('data-fecha') === e.target.getAttribute('data-fecha'))); });
+          Array.prototype.forEach.call(tira.children, function (b) {
+            var on = b.getAttribute('data-fecha') === e.target.getAttribute('data-fecha');
+            b.setAttribute('aria-current', String(on));
+            if (on) tira.scrollTo({ left: b.offsetLeft - (tira.clientWidth - b.offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth' });
+          });
         });
       }, { rootMargin: '-30% 0px -65% 0px' });
       Array.prototype.forEach.call(lista.children, function (s) { io.observe(s); });

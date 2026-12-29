@@ -1,6 +1,6 @@
 # Próximamente en Canvas: cómo agregar un evento
 
-Edita `eventos.json`. El navegador calcula solo los próximos 7 días (hora de Ciudad de México); lo pasado y los días vacíos no se muestran.
+Edita `eventos.json`. El navegador calcula solo las próximas 3 semanas (21 días) (hora de Ciudad de México); lo pasado y los días vacíos no se muestran.
 
 - `eventos` (una fecha): `fecha` (`AAAA-MM-DD`), `inicio`, `fin` (`"19:00"`, `fin` puede ser `null`), `titulo`, `organizador`, `enlace` (página del organizador), `categoria` (Clases, Cine, Arte, Comunidad…), `imagen` (ruta, opcional), `noticia` (ruta a `../novedades/<slug>/`, opcional), `nota` y `boton` (texto del botón, opcional).
 - Opcionales de identidad y contacto: `logo` (ruta; si falta, avatar con iniciales), `color` (del avatar; si falta, uno de la paleta Canvas), `whatsapp` (`52` + 10 dígitos del RESPONSABLE del evento, nunca el de Canvas como sustituto; vacío = sin botón), `whatsapp_texto` (mensaje prellenado; por defecto «Hola, vi en Próximamente en Canvas: <título>, el <día> a las <hora>…») y `whatsapp_nombre` (si el WhatsApp es de alguien distinto al organizador, p. ej. el cine lo atiende Lule).
