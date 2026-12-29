@@ -115,7 +115,7 @@
   function iniciales(n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (p) { return p[0]; }).join('').toUpperCase(); }
   function absoluta(h) { return new URL(h, location.href).href; }
 
-  function tarjeta(x, fecha, hoy, ahoraMin) {
+  function tarjeta(x, fecha, hoy, ahoraMin, repetida) {
     var id = slug(fecha + '-' + x.titulo), c = color(x);
     var li = el('li', 'act'); li.id = id; li.setAttribute('data-cat', x.categoria); li.style.setProperty('--org', c);
     if (c.toUpperCase() === '#167E8C') li.classList.add('oscuro');
@@ -134,13 +134,13 @@
     else { var av = el('span', 'ava', iniciales(x.organizador)); av.setAttribute('aria-hidden', 'true'); org.appendChild(av); }
     org.appendChild(el('span', null, x.organizador));
     li.appendChild(org);
-    if (x.imagen) {
+    if (x.imagen && !repetida) {
       var fig = el('div', 'flyer'), im = el('img');
       im.src = x.imagen; im.alt = 'Cartel: ' + x.titulo; var primero = !tarjeta.hayImg; tarjeta.hayImg = true; im.loading = primero ? 'eager' : 'lazy'; if (primero) im.fetchPriority = 'high'; im.decoding = 'async';
       fig.appendChild(im); li.appendChild(fig);
     }
     var cuerpo = el('div', 'cuerpo');
-    if (x.nota) cuerpo.appendChild(el('p', 'nota', x.nota));
+    if (x.nota && !repetida) cuerpo.appendChild(el('p', 'nota', x.nota));
     if (x.cancelado) { li.appendChild(cuerpo); return li; }  // sin apartar, WhatsApp ni calendario
     var acc = el('div', 'acc');
     acc.appendChild(link(x.enlace, 'btn', x.boton || 'Ver a ' + x.organizador));
@@ -184,8 +184,8 @@
     for (var i = 0; i < 21; i++) {
       var f = sumaDias(hoy, i), l = etiquetaDia(f, hoy), d = porFecha[f];
       var b = el('button', 'dt'); b.type = 'button'; b.setAttribute('data-fecha', f);
-      b.appendChild(el('span', 'dc', i === 0 ? 'hoy' : l.num === 1 ? l.mes.slice(0, 3) : l.corto));
-      b.appendChild(el('span', 'dn', String(l.num)));
+      b.appendChild(el('span', 'dc', i === 0 ? 'hoy' : l.corto));
+      var dn = el('span', 'dn', String(l.num)); if (l.num === 1) dn.appendChild(el('small', null, l.mes.slice(0, 3))); b.appendChild(dn);
       b.appendChild(el('span', 'pt'));
       b.setAttribute('aria-label', l.sem + ' ' + l.num + ' de ' + l.mes + (d ? ', ' + d.items.length + (d.items.length > 1 ? ' actividades' : ' actividad') : ', sin actividades'));
       b.disabled = !d;
@@ -197,7 +197,7 @@
     }
     if (!dias.length) { vacio.hidden = false; chips.hidden = true; return; }
     vacio.hidden = true;
-    var cats = [];
+    var cats = [], vistos = {};  // actividad ya mostrada con su flyer: las siguientes fechas van compactas
     dias.forEach(function (d) {
       var l = etiquetaDia(d.fecha, hoy);
       var sec = el('section', 'dia'); sec.id = 'dia-' + d.fecha; sec.setAttribute('data-fecha', d.fecha);
@@ -208,7 +208,8 @@
       var ul = el('ul', 'acts');
       d.items.forEach(function (x) {
         if (cats.indexOf(x.categoria) < 0) cats.push(x.categoria);
-        ul.appendChild(tarjeta(x, d.fecha, hoy, ahora.min));
+        var rep = !!x.imagen && vistos[x.titulo]; vistos[x.titulo] = true;
+        ul.appendChild(tarjeta(x, d.fecha, hoy, ahora.min, rep));
       });
       sec.appendChild(ul); lista.appendChild(sec);
     });
@@ -221,7 +222,7 @@
           Array.prototype.forEach.call(tira.children, function (b) {
             var on = b.getAttribute('data-fecha') === e.target.getAttribute('data-fecha');
             b.setAttribute('aria-current', String(on));
-            if (on) tira.scrollTo({ left: b.offsetLeft - (tira.clientWidth - b.offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth' });
+            if (on && window.scrollY > 40) tira.scrollTo({ left: b.offsetLeft - (tira.clientWidth - b.offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth' });
           });
         });
       }, { rootMargin: '-30% 0px -65% 0px' });
