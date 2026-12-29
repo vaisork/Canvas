@@ -17,3 +17,4 @@ Pendientes:
 - `mapa` (opcional): link de Google Maps si la actividad es en otro lugar (p. ej. Canvas Deck); sale como «Cómo llegar».
 
 Regla (Javier, 15/12/2026): Mark García va como recurrente (lun y mié) hasta fin de enero 2027; Lule, Cenarma (Mike) y Mini Selvas (Rodrigo) van solo por evento, conforme confirmen fechas.
+Allegoría (Mayra Arzate, folklórico 5:30 pm; Alejandro Miramar, dance fitness 6:30 pm): recurrente lun y mié desde 4/01/2027 (Javier 28/12). Informes por mensaje a @allegoria.danza; sin WhatsApp ni precio.

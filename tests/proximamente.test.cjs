@@ -76,3 +76,12 @@ test('Mark: segundo WhatsApp de México en sus dos recurrentes', () => {
   assert.equal(m.length, 2);
   m.forEach(r => assert.ok(waEnlace({ ...r, whatsapp: r.whatsapp2 }, '2026-12-16').startsWith('https://wa.me/525662900122?')));
 });
+test('Allegoría: folklórico 5:30 y dance fitness 6:30 pm, lun y mié desde 4/01/2027, informes por Instagram, sin WhatsApp ni precio', () => {
+  const al = (fecha) => proximos(data, { fecha, min: 0 }).flatMap(d => d.items.map(x => ({ ...x, f: d.fecha }))).filter(x => /Allegor/.test(x.organizador));
+  assert.deepEqual(al('2027-01-04').filter(x => x.f === '2027-01-04').map(x => x.inicio + '-' + x.fin).sort(), ['17:30-18:30', '18:30-19:30']);
+  assert.ok(!al('2027-01-04').some(x => x.f === '2027-01-05')); // martes: sin clases de Allegoría
+  assert.equal(al('2026-12-28').length, 0); // nada en diciembre
+  const r = data.recurrentes.filter(x => /Allegor/.test(x.organizador));
+  assert.equal(r.length, 2);
+  r.forEach(x => { assert.equal(x.whatsapp, undefined); assert.match(x.nota, /mensaje a @allegoria\.danza/); assert.ok(!/\$|Inscripciones/.test(x.nota)); });
+});
