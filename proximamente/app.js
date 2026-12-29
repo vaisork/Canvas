@@ -3,7 +3,7 @@
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   var DIAS_C = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  var LUGAR = 'Canvas 90, C. 1 Sur 330, Col. Xinantécatl, Metepec';
+  var LUGAR = 'Canvas 90, C. 1 Sur 330, Col. Juan Fernández Albarrán, Metepec';
 
   function ahoraMX(d) {
     var p = {};
