@@ -76,3 +76,11 @@ test('Mark: segundo WhatsApp de México en sus dos recurrentes', () => {
   assert.equal(m.length, 2);
   m.forEach(r => assert.ok(waEnlace({ ...r, whatsapp: r.whatsapp2 }, '2026-12-16').startsWith('https://wa.me/525662900122?')));
 });
+test('Allegoría: folklórico 5:30 y dance fitness 6:30 pm, lun y mié, WhatsApp de Canvas, sin precio', () => {
+  const dia = proximos(data, { fecha: '2027-01-04', min: 0 }).find(x => x.fecha === '2027-01-04');
+  const a = dia.items.filter(x => /Allegor/.test(x.organizador)).map(x => x.inicio + '-' + x.fin);
+  assert.deepEqual(a.sort(), ['17:30-18:30', '18:30-19:30']);
+  assert.ok(!proximos(data, { fecha: '2027-01-05', min: 0 }).find(x => x.fecha === '2027-01-05')); // martes: sin clases
+  assert.ok(!proximos(data, { fecha: '2026-12-28', min: 0 }).some(d => d.items.some(x => /Allegor/.test(x.organizador)))); // nada en diciembre
+  data.recurrentes.filter(r => /Allegor/.test(r.organizador)).forEach(r => { assert.equal(r.whatsapp, '527821402617'); assert.ok(!/\$/.test(r.nota)); });
+});

@@ -50,6 +50,46 @@
       "nota": "Domingo a las 11 am, horario sujeto a disponibilidad. Primera clase gratis. Sin experiencia y sin pareja.",
       "whatsapp": "15596208838",
       "whatsapp2": "525662900122"
+    },
+    {
+      "titulo": "Danza Folklórica Mexicana con Mayra Arzate",
+      "organizador": "Allegoría Estudio y Compañía de Danza",
+      "enlace": "https://www.instagram.com/allegoria.danza",
+      "boton": "Instagram de Allegoría",
+      "categoria": "Clases",
+      "dias_semana": [
+        1,
+        3
+      ],
+      "inicio": "17:30",
+      "fin": "18:30",
+      "desde": "2027-01-04",
+      "hasta": null,
+      "excepciones": [],
+      "imagen": "../novedades/img/allegoria-folklorico-flyer.jpg",
+      "nota": "A partir de enero 2027. Técnica RaZa. Sin experiencia, todas las edades. Inscripciones abiertas: informes por WhatsApp.",
+      "whatsapp": "527821402617",
+      "whatsapp_nombre": "Canvas 90"
+    },
+    {
+      "titulo": "Dance Fitness con Alejandro Miramar",
+      "organizador": "Allegoría Estudio y Compañía de Danza",
+      "enlace": "https://www.instagram.com/allegoria.danza",
+      "boton": "Instagram de Allegoría",
+      "categoria": "Clases",
+      "dias_semana": [
+        1,
+        3
+      ],
+      "inicio": "18:30",
+      "fin": "19:30",
+      "desde": "2027-01-04",
+      "hasta": null,
+      "excepciones": [],
+      "imagen": "../novedades/img/allegoria-dancefitness-flyer.jpg",
+      "nota": "A partir de enero 2027. Entrena bailando, todo público. Inscripciones abiertas: informes por WhatsApp.",
+      "whatsapp": "527821402617",
+      "whatsapp_nombre": "Canvas 90"
     }
   ],
   "eventos": [
