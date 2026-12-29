@@ -2,10 +2,10 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { proximos, ahoraMX, ics, waEnlace } = require('../proximamente/app.js');
 const data = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../proximamente/eventos.json'), 'utf8'));
-const f = (x) => proximos(data, x).map(d => d.fecha + ':' + d.items.length);
+const f = (x, dias) => proximos(data, x, dias).map(d => d.fecha + ':' + d.items.length);
 
 test('martes 15 dic noche: sin hoy, mañana lun/mié expandidos, jueves cine + Cenarma 7 a 8 pm, cata, Mark domingo', () => {
-  assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }), ['2026-12-16:2', '2026-12-17:2', '2026-12-19:1', '2026-12-20:1', '2026-12-21:1']);
+  assert.deepEqual(f({ fecha: '2026-12-15', min: 22 * 60 }, 7), ['2026-12-16:2', '2026-12-17:2', '2026-12-19:1', '2026-12-20:1', '2026-12-21:1']);
 });
 test('hoy solo si queda algo y nunca días pasados', () => {
   assert.deepEqual(f({ fecha: '2026-12-16', min: 18 * 60 })[0], '2026-12-16:2');
@@ -16,9 +16,10 @@ test('desde, hasta y excepciones', () => {
   const d = { recurrentes: [{ dias_semana: [1], inicio: '10:00', desde: '2026-12-14', hasta: '2026-12-21', excepciones: ['2026-12-21'] }] };
   assert.deepEqual(proximos(d, { fecha: '2026-12-08', min: 0 }, 14).map(x => x.fecha), ['2026-12-14']);
 });
-test('fuera de 7 días no sale; sin nada, lista vacía', () => {
+test('fuera de 21 días no sale; sin nada, lista vacía', () => {
   assert.deepEqual(proximos({ eventos: data.eventos }, { fecha: '2027-03-01', min: 0 }), []);
-  assert.deepEqual(proximos({ eventos: [{ fecha: '2026-12-30', inicio: '10:00' }] }, { fecha: '2026-12-15', min: 0 }), []);
+  assert.deepEqual(proximos({ eventos: [{ fecha: '2027-01-05', inicio: '10:00' }] }, { fecha: '2026-12-15', min: 0 }), []);
+  assert.deepEqual(proximos({ eventos: [{ fecha: '2027-01-04', inicio: '10:00' }] }, { fecha: '2026-12-15', min: 0 }).map(d => d.fecha), ['2027-01-04']);
 });
 test('ahoraMX da fecha y minutos', () => {
   assert.deepEqual(ahoraMX(new Date('2026-12-16T03:30:00Z')), { fecha: '2026-12-15', min: 21 * 60 + 30 });
@@ -48,9 +49,9 @@ test('Cenarma: jueves 17/12 de 7:00 a 8:00 pm (por evento)', () => {
   const c = j.items.find(x => x.organizador === 'Cenarma');
   assert.deepEqual([j.fecha, c.inicio, c.fin], ['2026-12-17', '19:00', '20:00']);
 });
-test('la lista no pasa de hoy+6 (igual que la tira)', () => {
+test('la lista no pasa de hoy+20 (igual que la tira de 21 días)', () => {
   const s = proximos(data, { fecha: '2026-12-16', min: 0 });
-  assert.ok(s.every(d => d.fecha <= '2026-12-22'));
+  assert.ok(s.every(d => d.fecha <= '2027-01-05'));
 });
 test('WhatsApp acepta México 52+10 y EE. UU. 1+10', () => {
   const ok = n => waEnlace({ whatsapp: n, titulo: 't', inicio: '19:00' }, '2026-12-16');
@@ -80,8 +81,16 @@ test('Allegoría: folklórico 5:30 y dance fitness 6:30 pm, lun y mié desde 4/0
   const al = (fecha) => proximos(data, { fecha, min: 0 }).flatMap(d => d.items.map(x => ({ ...x, f: d.fecha }))).filter(x => /Allegor/.test(x.organizador));
   assert.deepEqual(al('2027-01-04').filter(x => x.f === '2027-01-04').map(x => x.inicio + '-' + x.fin).sort(), ['17:30-18:30', '18:30-19:30']);
   assert.ok(!al('2027-01-04').some(x => x.f === '2027-01-05')); // martes: sin clases de Allegoría
-  assert.equal(al('2026-12-28').length, 0); // nada en diciembre
+  assert.equal(al('2026-12-10').length, 0); // hasta hoy+20 = 31/12: nada en diciembre
   const r = data.recurrentes.filter(x => /Allegor/.test(x.organizador));
   assert.equal(r.length, 2);
   r.forEach(x => { assert.equal(x.whatsapp, undefined); assert.match(x.nota, /mensaje a @allegoria\.danza/); assert.ok(!/\$|Inscripciones/.test(x.nota)); });
+});
+test('3 semanas: el 28/12 se ven Allegoría del 4/01 y Mark, y nada pasa del día 21', () => {
+  const r = proximos(data, { fecha: '2026-12-28', min: 0 });
+  const o = r.flatMap(d => d.items.map(x => d.fecha + ' ' + x.organizador));
+  assert.ok(o.some(x => /^2027-01-04 Allegor/.test(x)));
+  assert.ok(o.some(x => /^2027-01-04 Mark/.test(x)));
+  assert.ok(r.every(d => d.fecha <= '2027-01-17'));
+  assert.ok(r.some(d => d.fecha >= '2027-01-15'));
 });
